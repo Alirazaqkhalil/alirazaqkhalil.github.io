@@ -6,10 +6,25 @@
   <title>Ali Razzaq</title>
   <meta name="author" content="Ali Razzaq">
   <meta name="description" content="Ali Razzaq — Computer Engineering undergraduate at the University of Alkafeel, interested in computer vision and robotic perception.">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('ali-razzaq-theme'); } catch (_) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
   <main class="page">
+    <div class="site-controls">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
     <header class="bio">
       <div class="bio-text">
         <h1 class="name">Ali Razzaq</h1>
@@ -50,14 +65,13 @@
             <figure class="urbanparse-preview">
               <a href="images/urbanparse-input.jpg"><img src="images/urbanparse-input.jpg" alt="Original road image used in the UrbanParse U-Net inference example" width="670" height="377"></a>
               <a href="images/urbanparse-mask.png"><img src="images/urbanparse-mask.png" alt="Actual U-Net predicted semantic class mask for the road scene" width="670" height="377"></a>
-              <figcaption><a href="images/urbanparse-overlay.jpg">U-Net prediction overlay</a></figcaption>
             </figure>
           </div>
           <div class="paper-info">
             <a class="papertitle" href="https://github.com/Alirazaqkhalil/UrbanParse">UrbanParse: Road-Scene Semantic Segmentation</a>
             <div class="paper-authors"><strong>Ali Razzaq</strong></div>
             <div><em>Independent Project</em>, 2026</div>
-            <div class="paper-links"><a href="https://github.com/Alirazaqkhalil/UrbanParse">code</a></div>
+            <div class="paper-links"><a href="https://github.com/Alirazaqkhalil/UrbanParse">code</a> / <a href="images/urbanparse-overlay.jpg">U-Net overlay</a></div>
             <p class="paper-desc">A comparison of U-Net, DeepLabV3, and SegFormer for 19-class road-scene semantic segmentation. DeepLabV3 achieved 55.57% mIoU on 998 cleaned BDD100K validation images. The project also benchmarks inference latency and model size and includes a local Gradio interface.</p>
           </div>
         </article>
@@ -65,9 +79,28 @@
     </section>
 
     <footer class="site-footer">
-      Last updated: December 2026<br>
-      <a href="https://github.com/jonbarron/jonbarron.github.io">Website template</a> by Jon Barron
+      &copy; 2026 Ali Razzaq
     </footer>
   </main>
+  <script>
+    (function () {
+      var button = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function updateButton() {
+        var dark = root.dataset.theme === 'dark';
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-pressed', String(dark));
+        button.title = label;
+      }
+      button.addEventListener('click', function () {
+        var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try { localStorage.setItem('ali-razzaq-theme', theme); } catch (_) {}
+        updateButton();
+      });
+      updateButton();
+    })();
+  </script>
 </body>
 </html>
