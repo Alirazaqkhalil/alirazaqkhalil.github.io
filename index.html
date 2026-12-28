@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Razzaq</title>
+  <meta name="author" content="Ali Razzaq">
+  <meta name="description" content="Ali Razzaq — Computer Engineering undergraduate at the University of Alkafeel, interested in computer vision and robotic perception.">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+  <main class="page">
+    <header class="bio">
+      <div class="bio-text">
+        <h1 class="name">Ali Razzaq</h1>
+        <p>I'm a Computer Engineering undergraduate at the University of Alkafeel, expected to graduate in 2028.</p>
+        <p>My interests are in computer vision, particularly 3D scene understanding, robotic perception, and multimodal perception, including vision-language models.</p>
+        <p class="bio-links">
+          <a href="mailto:ali.razzaq.khalil@gmail.com">Email</a> &nbsp;/&nbsp;
+          <a href="data/Ali-Razzaq-CV.pdf">CV</a> &nbsp;/&nbsp;
+          <a href="https://github.com/Alirazaqkhalil">GitHub</a> &nbsp;/&nbsp;
+          <a href="https://www.linkedin.com/in/ali-razzaq-khaleel/">LinkedIn</a>
+        </p>
+      </div>
+      <div class="bio-photo">
+        <a href="images/ali-razzaq.webp"><img src="images/ali-razzaq.webp" alt="Ali Razzaq" width="200" height="200"></a>
+      </div>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">Projects</h2>
+      </div>
+      <div class="papers">
+        <article class="paper">
+          <div class="paper-media">
+            <a href="images/spatialsense.jpg"><img src="images/spatialsense.jpg" alt="SpatialSense's recorded KITTI replay: RGB object detections and LiDAR bird's-eye view" width="1440" height="1000"></a>
+          </div>
+          <div class="paper-info">
+            <a class="papertitle" href="https://github.com/Alirazaqkhalil/SpatialSense">SpatialSense: 3D Robotic Perception &amp; Multi-Sensor Fusion</a>
+            <div class="paper-authors"><strong>Ali Razzaq</strong></div>
+            <div><em>Independent Project</em>, 2026</div>
+            <div class="paper-links"><a href="https://github.com/Alirazaqkhalil/SpatialSense">code</a> / <a href="https://www.linkedin.com/feed/update/urn:li:activity:7542756161394094080/">demo</a></div>
+            <p class="paper-desc">A robotic perception prototype combining camera–LiDAR fusion for 3D object localization on KITTI and stereo visual odometry with inertial state estimation on TUM VI. It achieved 54.2% mAP@0.50 on 250 held-out KITTI images and 1.83 m depth MAE on 657 matched detections.</p>
+          </div>
+        </article>
+
+        <article class="paper">
+          <div class="paper-media">
+            <figure class="urbanparse-preview">
+              <a href="images/urbanparse-input.jpg"><img src="images/urbanparse-input.jpg" alt="Original road image used in the UrbanParse U-Net inference example" width="670" height="377"></a>
+              <a href="images/urbanparse-mask.png"><img src="images/urbanparse-mask.png" alt="Actual U-Net predicted semantic class mask for the road scene" width="670" height="377"></a>
+              <figcaption><a href="images/urbanparse-overlay.jpg">U-Net prediction overlay</a></figcaption>
+            </figure>
+          </div>
+          <div class="paper-info">
+            <a class="papertitle" href="https://github.com/Alirazaqkhalil/UrbanParse">UrbanParse: Road-Scene Semantic Segmentation</a>
+            <div class="paper-authors"><strong>Ali Razzaq</strong></div>
+            <div><em>Independent Project</em>, 2026</div>
+            <div class="paper-links"><a href="https://github.com/Alirazaqkhalil/UrbanParse">code</a></div>
+            <p class="paper-desc">A comparison of U-Net, DeepLabV3, and SegFormer for 19-class road-scene semantic segmentation. DeepLabV3 achieved 55.57% mIoU on 998 cleaned BDD100K validation images. The project also benchmarks inference latency and model size and includes a local Gradio interface.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Last updated: December 2026<br>
+      <a href="https://github.com/jonbarron/jonbarron.github.io">Website template</a> by Jon Barron
+    </footer>
+  </main>
+</body>
+</html>
